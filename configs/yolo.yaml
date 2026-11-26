@@ -1,0 +1,11 @@
+model: yolo11n.yaml
+epochs: 3
+imgsz: 320
+batch: 4
+device: cpu
+workers: 0
+seed: 42
+deterministic: true
+pretrained: false
+plots: true
+save: true
