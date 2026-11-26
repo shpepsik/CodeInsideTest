@@ -1,0 +1,84 @@
+{
+  "tests": "4 passed",
+  "smoke_run": "runs/synthetic-check-20261126T110423Z-df5c23",
+  "training_git": {
+    "commit": "460821293e2d0614cbd828b7089940b5a99583eb",
+    "dirty": false,
+    "status": ""
+  },
+  "versions": {
+    "ultralytics": "8.4.37",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.4.4",
+    "Pillow": "12.2.0",
+    "tensorboard": "2.20.0",
+    "PyYAML": "6.0.3"
+  },
+  "tensorboard_tags": {
+    "images": [
+      "train/BoxF1_curve.png",
+      "train/BoxP_curve.png",
+      "train/BoxPR_curve.png",
+      "train/BoxR_curve.png",
+      "train/confusion_matrix.png",
+      "train/confusion_matrix_normalized.png",
+      "train/results.png",
+      "train/labels.jpg",
+      "train/train_batch0.jpg",
+      "train/train_batch1.jpg",
+      "train/val_batch0_labels.jpg",
+      "train/val_batch0_pred.jpg",
+      "test/BoxF1_curve.png",
+      "test/BoxP_curve.png",
+      "test/BoxPR_curve.png",
+      "test/BoxR_curve.png",
+      "test/confusion_matrix.png",
+      "test/confusion_matrix_normalized.png",
+      "test/val_batch0_labels.jpg",
+      "test/val_batch0_pred.jpg",
+      "predictions/synthetic_04.jpg",
+      "predictions/synthetic_10.jpg"
+    ],
+    "audio": [],
+    "histograms": [],
+    "scalars": [
+      "data/train_images",
+      "data/val_images",
+      "data/test_images",
+      "train/box_loss",
+      "train/cls_loss",
+      "train/dfl_loss",
+      "metrics/precision(B)",
+      "metrics/recall(B)",
+      "metrics/mAP50(B)",
+      "metrics/mAP50-95(B)",
+      "val/box_loss",
+      "val/cls_loss",
+      "val/dfl_loss",
+      "lr/pg0",
+      "lr/pg1",
+      "lr/pg2",
+      "test/metrics/precision(B)",
+      "test/metrics/recall(B)",
+      "test/metrics/mAP50(B)",
+      "test/metrics/mAP50-95(B)",
+      "test/fitness"
+    ],
+    "distributions": [],
+    "tensors": [
+      "experiment/metadata/text_summary"
+    ],
+    "graph": false,
+    "meta_graph": false,
+    "run_metadata": []
+  },
+  "original_files_byte_identical_in_worktree_and_git": 72,
+  "editor_reviewed": 0,
+  "editor_total": 40,
+  "limitations": [
+    "Synthetic run is not a road-scene quality evaluation",
+    "Clean environment install was not tested: verification reused existing pinned ML packages",
+    "Final road dataset and experiment require manual review completion"
+  ]
+}
