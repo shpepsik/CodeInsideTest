@@ -1,0 +1,115 @@
+{
+  "run": "runs/road-final-v1/20261126T131343Z-aebac43f",
+  "metadata": {
+    "config": {
+      "model": "yolo11n.yaml",
+      "epochs": 3,
+      "imgsz": 320,
+      "batch": 4,
+      "device": "cpu",
+      "workers": 0,
+      "seed": 42,
+      "deterministic": true,
+      "pretrained": false,
+      "plots": true,
+      "save": true
+    },
+    "dry_run": false,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "versions": {
+      "ultralytics": "8.4.37",
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "numpy": "2.4.4",
+      "Pillow": "12.2.0",
+      "tensorboard": "2.20.0",
+      "PyYAML": "6.0.3"
+    },
+    "git": {
+      "commit": "334c74dc2b5b0b7a4abbf23a6995e27074aa4f0c",
+      "dirty": false,
+      "status": ""
+    },
+    "data_sha256": "4c0a6cf00f29c231022392aa27923200381b7eda727c0ba5fda55fa265ca5a03"
+  },
+  "test_metrics": {
+    "metrics/precision(B)": 0.0,
+    "metrics/recall(B)": 0.0,
+    "metrics/mAP50(B)": 0.0,
+    "metrics/mAP50-95(B)": 0.0,
+    "fitness": 0.0
+  },
+  "checks": {
+    "pytest": "5 passed",
+    "epochs_logged": 3,
+    "predicted_images": 6,
+    "reconstruction_sha256_identical": true,
+    "weights_present": true,
+    "confusion_matrix_present": true
+  },
+  "tensorboard_tags": {
+    "images": [
+      "train/BoxF1_curve.png",
+      "train/BoxP_curve.png",
+      "train/BoxPR_curve.png",
+      "train/BoxR_curve.png",
+      "train/confusion_matrix.png",
+      "train/confusion_matrix_normalized.png",
+      "train/results.png",
+      "train/labels.jpg",
+      "train/train_batch0.jpg",
+      "train/train_batch1.jpg",
+      "train/train_batch2.jpg",
+      "train/val_batch0_labels.jpg",
+      "train/val_batch0_pred.jpg",
+      "test/BoxF1_curve.png",
+      "test/BoxP_curve.png",
+      "test/BoxPR_curve.png",
+      "test/BoxR_curve.png",
+      "test/confusion_matrix.png",
+      "test/confusion_matrix_normalized.png",
+      "test/val_batch0_labels.jpg",
+      "test/val_batch0_pred.jpg",
+      "test/val_batch1_labels.jpg",
+      "test/val_batch1_pred.jpg",
+      "predictions/Снимок экрана от 2023-06-07 14-47-51.jpg",
+      "predictions/Снимок экрана от 2023-06-07 14-48-31.jpg",
+      "predictions/Снимок экрана от 2023-06-07 16-42-06.jpg",
+      "predictions/Снимок экрана от 2023-06-08 11-35-27.jpg",
+      "predictions/Снимок экрана от 2023-06-08 11-38-38.jpg",
+      "predictions/Снимок экрана от 2023-06-08 11-38-52.jpg"
+    ],
+    "audio": [],
+    "histograms": [],
+    "scalars": [
+      "data/train_images",
+      "data/val_images",
+      "data/test_images",
+      "train/box_loss",
+      "train/cls_loss",
+      "train/dfl_loss",
+      "metrics/precision(B)",
+      "metrics/recall(B)",
+      "metrics/mAP50(B)",
+      "metrics/mAP50-95(B)",
+      "val/box_loss",
+      "val/cls_loss",
+      "val/dfl_loss",
+      "lr/pg0",
+      "lr/pg1",
+      "lr/pg2",
+      "test/metrics/precision(B)",
+      "test/metrics/recall(B)",
+      "test/metrics/mAP50(B)",
+      "test/metrics/mAP50-95(B)",
+      "test/fitness"
+    ],
+    "distributions": [],
+    "tensors": [
+      "experiment/metadata/text_summary"
+    ],
+    "graph": false,
+    "meta_graph": false,
+    "run_metadata": []
+  }
+}

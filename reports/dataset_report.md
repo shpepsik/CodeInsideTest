@@ -2,7 +2,7 @@
 
 Images: 40. Boxes: 812. Seed: 42.
 
-Groups inferred from source/date filenames prevent adjacent frames crossing splits. Grouping requires domain review. Small sample metrics are unstable.
+Groups and splits fixed by the supplied reviewed scene plan. Small sample metrics are unstable. Absent classes cannot be evaluated.
 
 ## train
 

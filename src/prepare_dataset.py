@@ -113,7 +113,8 @@ def prepare(source, output, reports, seed=42, split_plan=None):
     (reports/'manifest.sha256').write_text(''.join(f'{digest}  {name}\n' for name,digest in files.items()),encoding='utf-8')
     write_json(reports/'split_statistics.json',summary)
     text = '# Dataset report\n\n'+f'Images: {report["images"]}. Boxes: {report["boxes"]}. Seed: {seed}.\n\n'
-    text += 'Groups inferred from source/date filenames prevent adjacent frames crossing splits. Grouping requires domain review. Small sample metrics are unstable.\n\n'
+    text += ('Groups and splits fixed by the supplied reviewed scene plan. ' if plan else 'Groups inferred from source/date filenames; grouping requires domain review. ')
+    text += 'Small sample metrics are unstable. Absent classes cannot be evaluated.\n\n'
     for split, stats in summary.items():
         text += f'## {split}\n\nImages: {stats["images"]}. Classes: {stats["class_counts"]}. Absent: {stats["absent_classes"]}.\n\n'
     (reports/'dataset_report.md').write_text(text,encoding='utf-8')
