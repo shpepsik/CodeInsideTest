@@ -90,23 +90,12 @@ def prepare(source, output, reports, seed=42):
     (output/'dataset.yaml').write_text(yaml.safe_dump(config,allow_unicode=True,sort_keys=False),encoding='utf-8')
     write_json(output/'split.json', {'seed':seed,'method':'source/date groups, target 70/15/15','splits':summary})
     files = manifest(output)
-    (reports/'manifest.sha256').write_text(''.join(f'{digest}  {name}
-' for name,digest in files.items()),encoding='utf-8')
+    (reports/'manifest.sha256').write_text(''.join(f'{digest}  {name}\n' for name,digest in files.items()),encoding='utf-8')
     write_json(reports/'split_statistics.json',summary)
-    text = '# Dataset report
-
-'+f'Images: {report["images"]}. Boxes: {report["boxes"]}. Seed: {seed}.
-
-'
-    text += 'Groups inferred from source/date filenames prevent adjacent frames crossing splits. Grouping requires domain review. Small sample metrics are unstable.
-
-'
+    text = '# Dataset report\n\n'+f'Images: {report["images"]}. Boxes: {report["boxes"]}. Seed: {seed}.\n\n'
+    text += 'Groups inferred from source/date filenames prevent adjacent frames crossing splits. Grouping requires domain review. Small sample metrics are unstable.\n\n'
     for split, stats in summary.items():
-        text += f'## {split}
-
-Images: {stats["images"]}. Classes: {stats["class_counts"]}. Absent: {stats["absent_classes"]}.
-
-'
+        text += f'## {split}\n\nImages: {stats["images"]}. Classes: {stats["class_counts"]}. Absent: {stats["absent_classes"]}.\n\n'
     (reports/'dataset_report.md').write_text(text,encoding='utf-8')
     return summary
 

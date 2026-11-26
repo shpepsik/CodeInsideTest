@@ -9,8 +9,7 @@ def test_incomplete_is_explicit_and_zero_boxes_export(tmp_path):
     editor=tmp_path/'editor'
     for name in ('original','tram-boxes','photos'):
         (editor/name).mkdir(parents=True)
-    (editor/'original/classes.txt').write_text('car
-',encoding='utf8')
+    (editor/'original/classes.txt').write_text('car\n',encoding='utf8')
     for name in ('a.png','b.png'):
         Image.new('RGB',(20,20)).save(editor/'photos'/name)
     db=sqlite3.connect(editor/'tram-boxes/review.sqlite3')

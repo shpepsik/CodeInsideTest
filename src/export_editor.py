@@ -23,9 +23,7 @@ def export_editor(editor, output, allow_partial=False):
             if pending and not allow_partial:
                 raise ValueError(f'{pending} frames still require visual review. Finish them, or use --allow-partial for a development export.')
             output.mkdir(parents=True, exist_ok=True)
-            (output/'classes.txt').write_text('
-'.join(names)+'
-', encoding='utf-8')
+            (output/'classes.txt').write_text('\n'.join(names)+'\n', encoding='utf-8')
             exported = []
             for row in rows:
                 if row['reviewed'] is None:
@@ -44,9 +42,7 @@ def export_editor(editor, output, allow_partial=False):
                     values = ((x1+x2)/2/row['width'], (y1+y2)/2/row['height'],
                               (x2-x1)/row['width'], (y2-y1)/row['height'])
                     lines.append(str(names.index(box['class']))+' '+' '.join(f'{v:.8f}' for v in values))
-                label.write_text('
-'.join(lines)+ ('
-' if lines else ''), encoding='utf-8')
+                label.write_text('\n'.join(lines)+ ('\n' if lines else ''), encoding='utf-8')
                 exported.append(relative.as_posix())
             write_json(output/'review-status.json', {'total':len(rows), 'reviewed':len(exported),
                        'pending':pending, 'complete':pending == 0, 'files':exported})
