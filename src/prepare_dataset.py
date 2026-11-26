@@ -40,7 +40,26 @@ def split_records(records, seed=42):
         raise ValueError('Empty split; change seed or grouping')
     return result
 
-def prepare(source, output, reports, seed=42):
+def planned_splits(records, plan):
+    entries = plan['files']
+    if set(entries) != {r['file'] for r in records}:
+        raise ValueError('Split plan must cover exactly all dataset images')
+    result = {s: [] for s in ('train', 'val', 'test')}
+    groups = {}
+    for record in records:
+        entry = entries[record['file']]
+        group, split = entry['group'], entry['split']
+        if split not in result or not group:
+            raise ValueError('Invalid split or group')
+        if group in groups and groups[group] != split:
+            raise ValueError('Source group crosses splits')
+        groups[group] = split
+        result[split].append(record)
+    if not all(result.values()):
+        raise ValueError('Every split must be nonempty')
+    return result
+
+def prepare(source, output, reports, seed=42, split_plan=None):
     source, output, reports = map(Path, (source, output, reports))
     if output.exists() and any(output.iterdir()):
         raise ValueError('Output must be empty; use a new versioned directory')
@@ -49,7 +68,8 @@ def prepare(source, output, reports, seed=42):
     write_json(reports/'validation.json', report)
     if report['error_count']:
         raise ValueError('Invalid dataset. See validation.json. No automatic repair performed.')
-    splits = split_records(report['records'], seed)
+    plan = json.loads(Path(split_plan).read_text(encoding='utf-8')) if split_plan else None
+    splits = planned_splits(report['records'], plan) if plan else split_records(report['records'], seed)
     hashes = {}
     for split, records in splits.items():
         for record in records:
@@ -88,7 +108,7 @@ def prepare(source, output, reports, seed=42):
     config = {'train':'images/train','val':'images/val','test':'images/test',
               'names':dict(enumerate(report['classes']))}
     (output/'dataset.yaml').write_text(yaml.safe_dump(config,allow_unicode=True,sort_keys=False),encoding='utf-8')
-    write_json(output/'split.json', {'seed':seed,'method':'source/date groups, target 70/15/15','splits':summary})
+    write_json(output/'split.json', {'seed':seed,'method':'explicit reviewed source groups' if plan else 'source/date groups, target 70/15/15','plan':plan,'splits':summary})
     files = manifest(output)
     (reports/'manifest.sha256').write_text(''.join(f'{digest}  {name}\n' for name,digest in files.items()),encoding='utf-8')
     write_json(reports/'split_statistics.json',summary)
@@ -105,8 +125,9 @@ def main():
     parser.add_argument('--output',type=Path,default=Path('data/processed'))
     parser.add_argument('--reports',type=Path,default=Path('reports'))
     parser.add_argument('--seed',type=int,default=42)
+    parser.add_argument('--split-plan',type=Path)
     args=parser.parse_args()
-    print(prepare(args.input,args.output,args.reports,args.seed))
+    print(prepare(args.input,args.output,args.reports,args.seed,args.split_plan))
 
 if __name__ == '__main__':
     main()

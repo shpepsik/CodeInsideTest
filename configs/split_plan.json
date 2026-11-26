@@ -1,0 +1,165 @@
+{
+  "description": "Visually grouped scenes. Fixed before training. Target 28/6/6; prioritize source separation over class balance. Rare-class coverage is limited.",
+  "files": {
+    "0 - 2025-04-16 16-59-56-449_00009570.jpg": {
+      "group": "scene-1",
+      "split": "train"
+    },
+    "0 - 2025-04-16 16-59-56-449_00026790.jpg": {
+      "group": "scene-1",
+      "split": "train"
+    },
+    "000000012993.jpg": {
+      "group": "scene-3",
+      "split": "train"
+    },
+    "000000137491.jpg": {
+      "group": "scene-4",
+      "split": "train"
+    },
+    "000000403134.jpg": {
+      "group": "scene-5",
+      "split": "train"
+    },
+    "000000566364.jpg": {
+      "group": "scene-6",
+      "split": "train"
+    },
+    "01-04-2023 183852.png": {
+      "group": "scene-7",
+      "split": "val"
+    },
+    "05-04-2023 220421.png": {
+      "group": "scene-7",
+      "split": "val"
+    },
+    "05-04-2023 220626.png": {
+      "group": "scene-7",
+      "split": "val"
+    },
+    "05-04-2023 220818.png": {
+      "group": "scene-7",
+      "split": "val"
+    },
+    "05-04-2023 220839.png": {
+      "group": "scene-7",
+      "split": "val"
+    },
+    "102_9aug202317009.png": {
+      "group": "scene-12",
+      "split": "train"
+    },
+    "10_9aug202317009.png": {
+      "group": "scene-12",
+      "split": "train"
+    },
+    "11_170709082023.png": {
+      "group": "scene-12",
+      "split": "train"
+    },
+    "12_170709082023.png": {
+      "group": "scene-12",
+      "split": "train"
+    },
+    "15-08-2021_Погоня_Усть-Кут38.jpg": {
+      "group": "scene-16",
+      "split": "train"
+    },
+    "1649839828.0003297.jpg": {
+      "group": "scene-17",
+      "split": "train"
+    },
+    "1_170709082023.png": {
+      "group": "scene-12",
+      "split": "train"
+    },
+    "2_170709082023.png": {
+      "group": "scene-12",
+      "split": "train"
+    },
+    "2ca2bd9s-1920.jpg": {
+      "group": "scene-20",
+      "split": "train"
+    },
+    "3f481679a0862dadddb7d97b7351cf67.jpeg": {
+      "group": "scene-21",
+      "split": "train"
+    },
+    "4d3c2d6s-1920.jpg": {
+      "group": "scene-22",
+      "split": "train"
+    },
+    "Licoil_wide_1213.png": {
+      "group": "scene-23",
+      "split": "train"
+    },
+    "Screenshot from 2023-06-05 14-31-50.png": {
+      "group": "scene-24",
+      "split": "train"
+    },
+    "Screenshot_112.jpg": {
+      "group": "scene-25",
+      "split": "train"
+    },
+    "screenshot_1529.png": {
+      "group": "scene-26",
+      "split": "train"
+    },
+    "screenshot_1760.png": {
+      "group": "scene-27",
+      "split": "train"
+    },
+    "vlcsnap-2022-09-01-11h49m01s294.png": {
+      "group": "scene-28",
+      "split": "val"
+    },
+    "Снимок экрана от 2023-06-05 14-24-28.png": {
+      "group": "scene-29",
+      "split": "train"
+    },
+    "Снимок экрана от 2023-06-05 14-29-47.png": {
+      "group": "scene-30",
+      "split": "train"
+    },
+    "Снимок экрана от 2023-06-05 16-05-35.png": {
+      "group": "scene-31",
+      "split": "train"
+    },
+    "Снимок экрана от 2023-06-06 10-13-51.png": {
+      "group": "scene-32",
+      "split": "train"
+    },
+    "Снимок экрана от 2023-06-07 14-29-35.png": {
+      "group": "scene-33",
+      "split": "train"
+    },
+    "Снимок экрана от 2023-06-07 14-47-51.png": {
+      "group": "scene-34",
+      "split": "test"
+    },
+    "Снимок экрана от 2023-06-07 14-48-31.png": {
+      "group": "scene-34",
+      "split": "test"
+    },
+    "Снимок экрана от 2023-06-07 14-51-32.png": {
+      "group": "scene-36",
+      "split": "train"
+    },
+    "Снимок экрана от 2023-06-07 16-42-06.png": {
+      "group": "scene-34",
+      "split": "test"
+    },
+    "Снимок экрана от 2023-06-08 11-35-27.png": {
+      "group": "scene-38",
+      "split": "test"
+    },
+    "Снимок экрана от 2023-06-08 11-38-38.png": {
+      "group": "scene-38",
+      "split": "test"
+    },
+    "Снимок экрана от 2023-06-08 11-38-52.png": {
+      "group": "scene-38",
+      "split": "test"
+    }
+  }
+}

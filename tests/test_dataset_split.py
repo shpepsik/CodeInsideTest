@@ -1,4 +1,17 @@
 from src.prepare_dataset import split_records,group_key
+from src.prepare_dataset import planned_splits
+import pytest
+
+def test_explicit_plan_rejects_leakage_and_missing_files():
+    records = [{'file': n} for n in ('a', 'b', 'c')]
+    plan = {'files': {n: {'group': n, 'split': s} for n,s in zip(('a','b','c'),('train','val','test'))}}
+    assert all(planned_splits(records, plan).values())
+    plan['files']['b']['group'] = 'a'
+    with pytest.raises(ValueError, match='crosses'):
+        planned_splits(records, plan)
+    del plan['files']['b']
+    with pytest.raises(ValueError, match='exactly'):
+        planned_splits(records, plan)
 
 def test_groups_and_reproducibility():
     records = [{'file':f'frame-{i}.jpg'} for i in range(20)]

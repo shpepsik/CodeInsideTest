@@ -4,6 +4,7 @@ import hashlib
 import importlib.metadata
 import json
 import os
+import random
 from pathlib import Path
 import subprocess
 import sys
@@ -76,6 +77,11 @@ def main():
         os.environ['YOLO_CONFIG_DIR'] = str((run/'.ultralytics').resolve())
         (run/'.ultralytics').mkdir(exist_ok=True)
         from ultralytics import YOLO
+        import torch
+        seed = config.get('seed', 42)
+        random.seed(seed)
+        np.random.seed(seed)
+        torch.manual_seed(seed)
         model = YOLO(config.pop('model'))
         model.add_callback('on_fit_epoch_end',logger.epoch)
         model.train(data=str(runtime_data.resolve()),project=str(run.resolve()),name='train',exist_ok=True,**config)
