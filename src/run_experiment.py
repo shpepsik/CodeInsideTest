@@ -74,6 +74,7 @@ def main():
         # Disable optional external services. Logging is handled by our SummaryWriter.
         os.environ['WANDB_MODE'] = 'disabled'
         os.environ['YOLO_CONFIG_DIR'] = str((run/'.ultralytics').resolve())
+        (run/'.ultralytics').mkdir(exist_ok=True)
         from ultralytics import YOLO
         model = YOLO(config.pop('model'))
         model.add_callback('on_fit_epoch_end',logger.epoch)
